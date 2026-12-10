@@ -53,7 +53,7 @@ def main() -> None:
         try:
             pyautogui.locateOnScreen(
                 config.PATHS["enchantment"],
-                confidence=0.9,
+                confidence=0.97,
             )
         except pyautogui.ImageNotFoundException:
             # Enchantment not wanted
