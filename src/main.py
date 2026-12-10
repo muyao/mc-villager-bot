@@ -5,12 +5,13 @@ import config
 import helpers
 
 
-print("Starting in 3 seconds")
-time.sleep(3)
-
-
 def main() -> None:
+    print("Starting in 3 seconds")
+    time.sleep(3)
+
     start = time.time()
+    lecterns_destroyed = 0
+    print("Started")
 
     while True:
         # 1. Look at lectern
@@ -24,6 +25,7 @@ def main() -> None:
         time.sleep(config.DELAYS["lectern_break"])
         pyautogui.mouseUp(button=config.CONTROLS["attack_destroy"])
         time.sleep(config.DELAYS["item_pickup"])
+        lecterns_destroyed += 1
 
         # 3. Place lectern
         pyautogui.press(config.CONTROLS["hotkey_lectern"])
@@ -81,6 +83,7 @@ def main() -> None:
         f"Finished after {int((end - start) // 60)} minutes and "
         f"{int((end - start) % 60)} seconds"
     )
+    print(f"Destroyed {lecterns_destroyed} lecterns")
 
 
 if __name__ == "__main__":
