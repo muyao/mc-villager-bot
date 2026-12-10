@@ -59,6 +59,20 @@ def main() -> None:
 
         break
 
+    # 7. Buy book
+    pyautogui.click()
+    pyautogui.click(config.LOCATIONS["buy_slot"])
+    pyautogui.press("escape")
+
+    # 8. Leave
+    pyautogui.press("escape")
+    leave_location = pyautogui.locateCenterOnScreen(
+        config.PATHS["leave"],
+        confidence=0.8,
+    )
+    leave_location = helpers.retina_compat(leave_location)
+    pyautogui.click(leave_location)
+
 
 if __name__ == "__main__":
     main()
