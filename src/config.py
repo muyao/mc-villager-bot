@@ -17,7 +17,7 @@ CONTROLS = {
 DELAYS = {
     "lectern_break": 0.7,
     "item_pickup": 0.3,
-    "villager_get_job": 0.7,
+    "villager_get_job": 0.8,
 }
 
 DURATIONS = {

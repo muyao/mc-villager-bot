@@ -12,25 +12,30 @@ def main() -> None:
     successful = False
 
     while not successful:
-        # 1. Break lectern
+        # 1. Look at lectern
+        pyautogui.keyDown(config.CONTROLS["strafe_left"])
+        time.sleep(config.DURATIONS["walk"])
+        pyautogui.keyUp(config.CONTROLS["strafe_left"])
+
+        # 2. Break lectern
         pyautogui.press(config.CONTROLS["hotkey_axe"])
         pyautogui.mouseDown(button=config.CONTROLS["attack_destroy"])
         time.sleep(config.DELAYS["lectern_break"])
         pyautogui.mouseUp(button=config.CONTROLS["attack_destroy"])
         time.sleep(config.DELAYS["item_pickup"])
 
-        # 2. Place lectern
+        # 3. Place lectern
         pyautogui.press(config.CONTROLS["hotkey_lectern"])
         pyautogui.click(button=config.CONTROLS["use_item_place_block"])
         time.sleep(config.DELAYS["villager_get_job"])
 
-        # 3. Interact with villager
+        # 4. Interact with villager
         pyautogui.keyDown(config.CONTROLS["walk_forward"])
         time.sleep(config.DURATIONS["walk"])
         pyautogui.keyUp(config.CONTROLS["walk_forward"])
         pyautogui.click(button=config.CONTROLS["use_item_place_block"])
 
-        # 4. Hover over enchanted book
+        # 5. Hover over enchanted book
         try:
             book_location = pyautogui.locateCenterOnScreen(
                 config.PATHS["enchanted_book"],
@@ -39,6 +44,8 @@ def main() -> None:
             book_location = helpers.retina_compat(book_location)
             pyautogui.moveTo(book_location)
         except pyautogui.ImageNotFoundException:
+            # Skip enchantment checking if no enchanted book found
+            pyautogui.press("escape")
             continue
 
         successful = True  # TODO
