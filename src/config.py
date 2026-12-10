@@ -9,8 +9,8 @@ USING_RETINA = True
 CONTROLS = {
     "attack_destroy": "right",
     "use_item_place_block": "left",
-    "hotkey_lectern": "x",
-    "hotkey_axe": "c",
+    "hotkey_lectern": "c",
+    "hotkey_axe": "3",
     "walk_forward": "w",
     "strafe_left": "a",
 }
@@ -18,7 +18,7 @@ CONTROLS = {
 DELAYS = {
     "lectern_break": 0.7,
     "item_pickup": 0.3,
-    "villager_get_job": 0.8,
+    "villager_get_job": 1,
 }
 
 DURATIONS = {
@@ -29,10 +29,10 @@ PATHS = {
     "enchanted_book": str(PROJECT_ROOT / "assets" / "enchanted_book.png"),
     "leave": str(PROJECT_ROOT / "assets" / "leave.png"),
     "enchantment": str(
-        PROJECT_ROOT / "assets" / "enchantments" / "mending.png"
+        PROJECT_ROOT / "assets" / "enchantments" / "sweeping_edge.png"
     ),
 }
 
 LOCATIONS = {
-    "buy_slot": pyautogui.Point(1958, 396),
+    "buy_slot": pyautogui.Point(1986, 577),
 }
