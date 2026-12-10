@@ -9,9 +9,7 @@ time.sleep(3)  # TODO
 
 
 def main() -> None:
-    successful = False
-
-    while not successful:
+    while True:
         # 1. Look at lectern
         pyautogui.keyDown(config.CONTROLS["strafe_left"])
         time.sleep(config.DURATIONS["walk"])
@@ -48,7 +46,18 @@ def main() -> None:
             pyautogui.press("escape")
             continue
 
-        successful = True  # TODO
+        # 6. Check enchantment
+        try:
+            pyautogui.locateOnScreen(
+                config.PATHS["enchantment"],
+                confidence=0.8,
+            )
+        except pyautogui.ImageNotFoundException:
+            # Enchantment not wanted
+            pyautogui.press("escape")
+            continue
+
+        break
 
 
 if __name__ == "__main__":

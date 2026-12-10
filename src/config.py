@@ -26,4 +26,5 @@ DURATIONS = {
 
 PATHS = {
     "enchanted_book": str(PROJECT_ROOT / "assets" / "enchanted_book.png"),
+    "enchantment": str(PROJECT_ROOT / "assets" / "mending.png")
 }
