@@ -10,6 +10,8 @@ time.sleep(3)
 
 
 def main() -> None:
+    start = time.time()
+
     while True:
         # 1. Look at lectern
         pyautogui.keyDown(config.CONTROLS["strafe_left"])
@@ -73,6 +75,12 @@ def main() -> None:
     )
     leave_location = helpers.retina_compat(leave_location)
     pyautogui.click(leave_location)
+
+    end = time.time()
+    print(
+        f"Finished after {int((end - start) // 60)} minutes and "
+        f"{int((end - start) % 60)} seconds"
+    )
 
 
 if __name__ == "__main__":
