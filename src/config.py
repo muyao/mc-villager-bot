@@ -28,7 +28,9 @@ DURATIONS = {
 PATHS = {
     "enchanted_book": str(PROJECT_ROOT / "assets" / "enchanted_book.png"),
     "leave": str(PROJECT_ROOT / "assets" / "leave.png"),
-    "enchantment": str(PROJECT_ROOT / "assets" / "mending.png"),
+    "enchantment": str(
+        PROJECT_ROOT / "assets" / "enchantments" / "mending.png"
+    ),
 }
 
 LOCATIONS = {
