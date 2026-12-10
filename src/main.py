@@ -5,7 +5,8 @@ import config
 import helpers
 
 
-time.sleep(3)  # TODO
+print("Starting in 3 seconds")
+time.sleep(3)
 
 
 def main() -> None:
