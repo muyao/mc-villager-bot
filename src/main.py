@@ -2,15 +2,16 @@ import pyautogui
 import time
 
 import config
+import helpers
 
 
 time.sleep(3)  # TODO
 
 
 def main() -> None:
-    successfull = False
+    successful = False
 
-    while not successfull:
+    while not successful:
         # 1. Break lectern
         pyautogui.press(config.CONTROLS["hotkey_axe"])
         pyautogui.mouseDown(button=config.CONTROLS["attack_destroy"])
@@ -29,7 +30,18 @@ def main() -> None:
         pyautogui.keyUp(config.CONTROLS["walk_forward"])
         pyautogui.click(button=config.CONTROLS["use_item_place_block"])
 
-        successfull = True  # TODO
+        # 4. Hover over enchanted book
+        try:
+            book_location = pyautogui.locateCenterOnScreen(
+                config.PATHS["enchanted_book"],
+                confidence=0.8,
+            )
+            book_location = helpers.retina_compat(book_location)
+            pyautogui.moveTo(book_location)
+        except pyautogui.ImageNotFoundException:
+            continue
+
+        successful = True  # TODO
 
 
 if __name__ == "__main__":

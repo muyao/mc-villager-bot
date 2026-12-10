@@ -1,3 +1,10 @@
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+USING_RETINA = True
+
 CONTROLS = {
     "attack_destroy": "right",
     "use_item_place_block": "left",
@@ -10,9 +17,13 @@ CONTROLS = {
 DELAYS = {
     "lectern_break": 0.7,
     "item_pickup": 0.3,
-    "villager_get_job": 0.4,
+    "villager_get_job": 0.7,
 }
 
 DURATIONS = {
     "walk": 0.7,
+}
+
+PATHS = {
+    "enchanted_book": str(PROJECT_ROOT / "assets" / "enchanted_book.png"),
 }
