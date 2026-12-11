@@ -11,7 +11,7 @@ def main() -> None:
 
     start = time.time()
     lecterns_destroyed = 0
-    print("Started")
+    print("\rStarted" + " " * 16)
 
     while True:
         # 1. Look at lectern
@@ -49,6 +49,16 @@ def main() -> None:
         except pyautogui.ImageNotFoundException:
             # Skip enchantment checking if no enchanted book found
             pyautogui.press("escape")
+
+            # Failsafe if villager GUI did not open
+            try:
+                pyautogui.locateOnScreen(
+                    config.PATHS["leave"],
+                    confidence=0.8,
+                )
+                pyautogui.press("escape")
+            except pyautogui.ImageNotFoundException:
+                pass
             continue
 
         # 6. Check enchantment
